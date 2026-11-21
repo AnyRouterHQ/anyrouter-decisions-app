@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnyRouter decisions demo</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #0a0a0a; color: #fafafa; }
+      main { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+      h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+      p.note { color: #a1a1aa; margin: 0 0 1.5rem; }
+      label { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #a1a1aa; margin: 1rem 0 .35rem; }
+      textarea, input { width: 100%; box-sizing: border-box; background: #18181b; color: #fafafa; border: 1px solid #27272a; border-radius: .5rem; padding: .6rem .7rem; font: inherit; }
+      button { margin-top: 1rem; background: #fafafa; color: #0a0a0a; border: 0; border-radius: .5rem; padding: .6rem 1rem; font: inherit; cursor: pointer; }
+      pre { background: #18181b; border: 1px solid #27272a; border-radius: .5rem; padding: .75rem; overflow-x: auto; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>AnyRouter decisions demo</h1>
+      <p class="note">
+        Sends state and a typed question to the official Decisions endpoint and prints the structured answer.
+      </p>
+      <label for="state">State</label>
+      <textarea id="state" rows="5">Help! My payouts have been failing for 3 days.</textarea>
+      <label for="question">Question</label>
+      <input id="question" value="Does this convey urgency?" />
+      <button id="ask" type="button">Ask AnyRouter</button>
+      <label>Answer</label>
+      <pre id="answer">{}</pre>
+    </main>
+    <script>
+      const answer = document.getElementById("answer")
+      document.getElementById("ask").addEventListener("click", async () => {
+        answer.textContent = "thinking..."
+        try {
+          const response = await fetch("/decide", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              state: document.getElementById("state").value,
+              questions: {
+                is_urgent: {
+                  type: "noul",
+                  instructions: document.getElementById("question").value,
+                },
+              },
+            }),
+          })
+          answer.textContent = JSON.stringify(await response.json(), null, 2)
+        } catch (error) {
+          answer.textContent = String(error)
+        }
+      })
+    </script>
+  </body>
+</html>

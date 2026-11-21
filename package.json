@@ -1,0 +1,16 @@
+{
+  "name": "anyrouter-decisions-app",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Demo decisions app built on the AnyRouter Decisions API",
+  "main": "./server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": ["anyrouter", "decisions", "typesafe", "demo", "systemone"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
