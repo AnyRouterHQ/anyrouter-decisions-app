@@ -4,7 +4,8 @@
 
 A one-page demo that sends application state and a typed question to the
 [AnyRouter Decisions API](https://anyrouter.dev/docs/api-reference/systemone) and
-prints the structured answer. It shows the shortest useful path from product
+prints the structured answer. Out of the box it looks at an order ("3 items, new
+address, paid twice") and answers one question: should it be held? It shows the shortest useful path from product
 state to a routed decision, with no credits spent on the free route.
 
 The only valid AnyRouter domain is `https://anyrouter.dev` (short link
@@ -18,7 +19,7 @@ cp .env.example .env     # or export ANYROUTER_API_KEY directly
 npm start
 ```
 
-Open <http://localhost:3000>, paste the state you want evaluated, and press
+Open <http://localhost:3000>, edit the order if you like, and press
 **Ask AnyRouter**.
 
 The page sends `state` plus one `noul` question to `POST /api/v1/decisions` with
@@ -52,8 +53,9 @@ non-empty `questions` object, and that a look-alike URL is refused.
 
 ## Notes
 
-- `anyrouter/decision` is free on Go and every higher plan, with no credits and
-  no plan quota. The Free plan gets a 5-request trial shared with free models.
+- `anyrouter/decision` costs no credits. It needs Go or a higher plan, or a verified
+  account; on Go its calls count toward the daily free-request limit. See the
+  [current rules](https://anyrouter.dev/docs/api-reference/systemone).
 - To pin one model instead of the routed decision model, send its catalog id such
   as `typesafe/jev`.
 - Do not send decision requests to `/chat/completions`. Decision models are
